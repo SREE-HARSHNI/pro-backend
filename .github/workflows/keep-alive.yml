@@ -1,0 +1,15 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # Runs every 4 minutes
+  workflow_dispatch:        # Allows manual trigger from Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl backend
+        run: |
+          echo "Pinging Render backend..."
+          curl -I https://hospital-managment-backend-app-wd0f.onrender.com/ || echo "Failed to reach backend"
